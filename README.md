@@ -11,3 +11,5 @@ C-like C++ to modern.
 
 A command I prob don't want to forget:
 gcc -S -O -fno-asynchronous-unwind-tables -fcf-protection=none return_2.c
+
+Note: my c++ is very C-like and I barely have time to go through another book, so I'll be using ai a lot to find the modern alternative to my garbage code
