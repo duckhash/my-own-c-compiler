@@ -1,0 +1,42 @@
+[
+  {
+    "directory": "/home/ducker/Documents/notes/learning-compilers/my-own-c-compiler",
+    "file": "src/lexer.cpp",
+    "arguments": [
+      "c++",
+      "-std=c++20",
+      "-O0",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-c",
+      "src/lexer.cpp",
+      "-o",
+      "build/debug/obj/my-own-c-compiler/src/lexer.cpp.o"
+    ],
+    "output": "build/debug/obj/my-own-c-compiler/src/lexer.cpp.o"
+  },
+  {
+    "directory": "/home/ducker/Documents/notes/learning-compilers/my-own-c-compiler",
+    "file": "src/main.cpp",
+    "arguments": [
+      "c++",
+      "-std=c++20",
+      "-O0",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-c",
+      "src/main.cpp",
+      "-o",
+      "build/debug/obj/my-own-c-compiler/src/main.cpp.o"
+    ],
+    "output": "build/debug/obj/my-own-c-compiler/src/main.cpp.o"
+  }
+]
