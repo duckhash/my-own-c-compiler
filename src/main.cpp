@@ -22,7 +22,7 @@
 // }
 
 
-// #define PREPROCESSOR_ON 
+#define PREPROCESSOR_ON 
 
 int main(int charc, char *charv[]) {
   // if (charc != 2) { // expects input file
@@ -33,9 +33,11 @@ int main(int charc, char *charv[]) {
   if (charc == 1) {
     std::string source;
     std::getline(std::cin, source);
-#ifdef PREPROCESSOR_ON
-source = preprocess(source);
-#endif
+    for (std::size_t i = 0; i < source.length()-2; ++i) {
+      if (source[i] == '/' && source[i+1] == '/') {
+        source.erase(i, source.length() - 5);
+      }
+    }
     try {
       for (const Token &tok : lex(source)) {
       std::cout << token_name(tok.type) << " '" << tok.text << "'\n";
@@ -47,7 +49,11 @@ source = preprocess(source);
 
   } else if (charc > 1) {
 
-    std::ifstream inputfile(charv[charc-1]);
+#ifdef PREPROCESSOR_ON
+preprocess(charv[charc-1]);
+#endif
+
+    std::ifstream inputfile("preprocessed_file");
     if (!inputfile) {
       std::cerr << "Error opening input file\n";
       return 2;
@@ -56,9 +62,6 @@ source = preprocess(source);
     std::stringstream inputbuf;
     inputbuf << inputfile.rdbuf();
     std::string source = inputbuf.str();
-#ifdef PREPROCESSOR_ON
-source = preprocess(source);
-#endif
     try {
       for (const Token &tok : lex(source)) {
       if (charc == 2) std::cout << token_name(tok.type) << " '" << tok.text << "'\n";

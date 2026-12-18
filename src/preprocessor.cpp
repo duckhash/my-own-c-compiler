@@ -1,5 +1,6 @@
 #include "../include/preprocessor.hpp"
 #include <unistd.h>
+#include <sys/wait.h>
 #include <iostream>
 #include <cstdlib>
 #include <cstring>
@@ -12,17 +13,19 @@ std::string preprocess(std::string inp_file) {
     exit(1);
   }
   if (proc == 0) {
-    std::cerr << "preprocess line 22\n";
-    char *args[7];
-    strcpy(args[0], "gcc");
-    strcpy(args[1], "-E");
-    strcpy(args[2], "-P");
-    strcpy(args[3], inp_file.c_str());
-    strcpy(args[4], "-o");
-    strcpy(args[5], output.c_str());
-    std::cerr << "post strcpy chain\n";
+    char *args[7]; // yea so don't use strcpy if you haven't allocated memory first that's not how it works, christ
+    args[0] = strdup("gcc");
+    args[1] = strdup("-E");
+    args[2] = strdup("-P");
+    args[3] = strdup(inp_file.c_str());
+    args[4] = strdup("-o");
+    args[5] = strdup(output.c_str());
     args[6] = NULL;
     execvp(args[0], args);
+    for (int i = 0; i < 6; ++i) free(args[i]);
+  } else {
+    int status;
+    waitpid(proc, &status, 0);
   }
   return output;
 }
